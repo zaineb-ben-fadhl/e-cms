@@ -1,0 +1,14 @@
+import mongoose from "mongoose";
+
+const PageSchema = new mongoose.Schema(
+  {
+    siteId: { type: String, default: "default" },
+    title: { type: String, required: true },
+    slug: { type: String, required: true, unique: true },
+    content: { type: String, required: true },
+    status: { type: String, enum: ["draft", "published"], default: "published" }
+  },
+  { timestamps: true }
+);
+
+export default mongoose.model("Page", PageSchema);
